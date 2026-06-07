@@ -43,11 +43,17 @@ public partial class WBRT_RangeRank_Combined
         _topToggleButton = new Button
         {
             Text = _topPanelExpanded ? "WBRT 정보 접기 ▲" : "WBRT 정보 펼치기 ▼",
-            Width = 130,
+
+            // 버튼이 너무 넓으면 글자가 가운데로 밀려 보이므로 폭 축소
+            Width = 124,
             Height = 24,
+
             BackgroundColor = Color.DimGray,
             ForegroundColor = Color.White,
+
+            // 토글 버튼 글씨는 패널 본문 글씨 크기와 별도로 고정
             FontSize = 10,
+
             Margin = new Thickness(2, 2, 2, 2)
         };
 
@@ -65,7 +71,7 @@ public partial class WBRT_RangeRank_Combined
                 _lastInfoDrawnCount
             );
 
-            // WBRT 정보 패널 높이가 바뀌었으므로 CHANNEL LEVELS 위치도 다시 그림
+            // WBRT 정보 패널 높이가 바뀌었으므로 CHANNEL 요약 위치도 다시 그림
             RedrawChannelPanelFromLastState();
         };
 

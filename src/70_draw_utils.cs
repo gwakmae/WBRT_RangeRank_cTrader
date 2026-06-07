@@ -10,10 +10,6 @@ public partial class WBRT_RangeRank_Combined
     private StackPanel _channelPanel;
     private Button _channelToggleButton;
 
-    private const int ChannelToggleButtonFontSize = 10;
-    private const int ChannelToggleButtonWidth = 190;
-    private const int ChannelToggleButtonHeight = 24;
-
     // 기본값 false = 평소에는 접힘
     private bool _channelPanelExpanded = false;
 
@@ -129,7 +125,11 @@ public partial class WBRT_RangeRank_Combined
         _lastPanelChannels = new List<WbrtChannelCandidate>(channels);
         _lastPanelCurrentPrice = currentPrice;
 
+        // 본문 글씨는 크게
         int font = Math.Max(12, InpLabelFontSize);
+
+        // 접기/펼치기 버튼은 너무 커지지 않도록 고정
+        int toggleFont = 10;
 
         _channelPanel = new StackPanel
         {
@@ -149,11 +149,18 @@ public partial class WBRT_RangeRank_Combined
         _channelToggleButton = new Button
         {
             Text = _channelPanelExpanded ? "CHANNEL 요약 접기 ▲" : "CHANNEL 요약 펼치기 ▼",
-            Width = ChannelToggleButtonWidth,
-            Height = ChannelToggleButtonHeight,
+
+            // 기존 190은 너무 넓어서 글씨가 가운데로 밀려 보임.
+            // 155 정도면 버튼 폭이 줄어들어 글자 위치가 더 자연스러움.
+            Width = 155,
+            Height = 24,
+
             BackgroundColor = Color.DimGray,
             ForegroundColor = Color.White,
-            FontSize = ChannelToggleButtonFontSize,
+
+            // 본문 Label Font Size와 분리해서 버튼은 작게 유지
+            FontSize = toggleFont,
+
             Margin = new Thickness(2, 2, 2, 2)
         };
 
