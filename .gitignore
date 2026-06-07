@@ -1,0 +1,33 @@
+# 운영체제 파일
+.DS_Store
+Thumbs.db
+# IDE/에디터 설정 파일
+.vscode/
+.idea/
+*.iml
+*.suo
+*.user
+# Python 언어 및 환경
+# 파이썬 가상 환경 폴더
+venv/
+.venv/
+env/
+# 컴파일된 바이트코드 및 캐시
+__pycache__/
+*.pyc
+*.pyd
+# 환경 변수 파일 (민감 정보 포함 가능성)
+.env
+# C# (.NET) 언어 및 빌드 산출물
+# 빌드 결과 폴더
+bin/
+obj/
+# NuGet 패키지 캐시 (프로젝트 레벨에 있을 경우)
+packages/
+# 빌드/의존성 및 사용자 지정 제외 항목
+dist/
+*.log
+temp/
+# 임시 파일 및 로그
+*.tmp
+logs/
